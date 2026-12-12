@@ -183,13 +183,13 @@ Tests use an in-memory MongoDB (the first run downloads it). They cover:
 
 ## 📸 Screenshots
 
-> Add your screenshots to `docs/screenshots/`.
+> Add your screenshots to `docs/screenshots/` and they will show here.
 
 | Overview | Deployments | Incident timeline |
 |---|---|---|
 | ![Overview](docs/screenshots/overview.png) | ![Deployments](docs/screenshots/deployments.png) | ![Incident](docs/screenshots/incident.png) |
 
-Demo video: _<add link>_
+Demo video: N/A (see screenshots above)
 
 ---
 
