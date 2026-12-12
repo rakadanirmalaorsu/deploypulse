@@ -195,28 +195,24 @@ Demo video: _<add link>_
 
 ## 🤖 AI development experience (Code0)
 
-> _Write this section yourself, describing what really happened._
-
-_Outline: how you used Code0 overall, what you accepted, what you changed or rejected and why, and how you checked its output._
+>I used Code0 as an AI coding assistant while setting up, running, and verifying the DeployPulse full-stack MERN application. Overall, Code0 helped accelerate environment configuration, troubleshooting test execution issues, and verifying API and UI workflows. I accepted clear configuration and command guidance after inspecting the existing files, and I manually verified every step by running the Express backend, React frontend, and full Jest test suite locally.
 
 ### Tasks where I used Code0
 
-For each: **what I asked**, **how it helped**, **what I verified myself**, **final outcome**.
+1. **Configuring environment variables and MongoDB Atlas connection**
+   - How Code0 helped: Guided the setup of `server/.env` from `.env.example`, including configuring `PORT`, `MONGO_URI` for MongoDB Atlas, `JWT_SECRET`, and `CLIENT_URI`.
+   - What I verified: Confirmed the Express server connected cleanly to MongoDB Atlas on port `5000` and served `/api/health` without exposing `.env` in Git.
+   - Outcome: Both the backend API and React client started and communicated properly on localhost.
 
-1. **_<e.g. designing the Mongoose schemas and relationships>_**
-   - How Code0 helped: …
-   - What I verified: …
-   - Outcome: …
-2. **_<e.g. writing the MTTR / change failure rate aggregation>_**
-   - How Code0 helped: …
-   - What I verified: …
-   - Outcome: …
-3. **_<e.g. debugging a bug or writing tests>_**
-   - How Code0 helped: …
-   - What I verified: …
-   - Outcome: …
-4. _(optional)_
-5. _(optional)_
+2. **Debugging Jest test database startup (`MongoMemoryServer` `spawn UNKNOWN` error)**
+   - How Code0 helped: Identified why `server/tests/setup.js` failed on Windows when `MongoMemoryServer` could not spawn `mongod` (`spawn UNKNOWN` / 10000ms timeout) and showed how to point `MONGO_URI_TEST` to a dedicated Atlas test database (`deploypulse_test`).
+   - What I verified: Inspected `server/tests/setup.js` to confirm `process.env.MONGO_URI_TEST` bypasses `MongoMemoryServer` and ran `npm test` in PowerShell.
+   - Outcome: All 4 test suites (25/25 tests across auth, services, deployments, and incidents) passed cleanly.
+
+3. **Validating end-to-end user flows and repository documentation**
+   - How Code0 helped: Provided a structured verification checklist for testing registration/login, service creation, deployment logging, incident timeline updates, and organizing the repository structure.
+   - What I verified: Manually tested every page in the browser (`http://localhost:5173`), saved the Overview, Deployments, and Incident timeline screenshots in `docs/screenshots/`, and verified `.gitignore` before pushing to GitHub.
+   - Outcome: Clean, tested, and documented codebase pushed to the public `deploypulse` GitHub repository.
 
 ---
 
